@@ -7,9 +7,7 @@ const os = require("os");
 const path = require("path");
 const readline = require("readline");
 
-// ---------------------------------------------------------------------------
-// Version & constants
-// ---------------------------------------------------------------------------
+
 const VERSION = "1.0.1";
 const CONFIG_DIR = path.join(os.homedir(), ".giitz");
 const CONFIG_FILE = path.join(CONFIG_DIR, "config.json");
@@ -24,9 +22,6 @@ const AI_PACKAGES = {
   gemini: "@google/genai",
 };
 
-// ---------------------------------------------------------------------------
-// Colors
-// ---------------------------------------------------------------------------
 const C = {
   reset: "\x1b[0m",
   bold: "\x1b[1m",
@@ -50,9 +45,6 @@ function header(text) {
   console.log(`${C.purple}${C.bold}  ╚${bar}╝${C.reset}\n`);
 }
 
-// ---------------------------------------------------------------------------
-// Prompt
-// ---------------------------------------------------------------------------
 function prompt(question) {
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
   return new Promise((resolve) => {
@@ -60,9 +52,6 @@ function prompt(question) {
   });
 }
 
-// ---------------------------------------------------------------------------
-// Config
-// ---------------------------------------------------------------------------
 function loadConfig() {
   try {
     if (fs.existsSync(CONFIG_FILE))
@@ -77,9 +66,6 @@ function saveConfig(data) {
   try { fs.chmodSync(CONFIG_FILE, 0o600); } catch (_) { }
 }
 
-// ---------------------------------------------------------------------------
-// Git helpers
-// ---------------------------------------------------------------------------
 function git(...args) {
   const r = spawnSync("git", args, { encoding: "utf8" });
   return {
@@ -101,9 +87,6 @@ function getDiff() {
   return unstaged.ok ? unstaged.stdout : "";
 }
 
-// ---------------------------------------------------------------------------
-// AI — lazy install into ~/.giitz/node_modules
-// ---------------------------------------------------------------------------
 function ensureAiPackage(provider) {
   const pkg = AI_PACKAGES[provider];
   const pkgPath = path.join(AI_MODULES_DIR, pkg.split("/")[0]);
@@ -231,9 +214,6 @@ function handleAiError(provider, error) {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Push
-// ---------------------------------------------------------------------------
 function push(branch, forcePush) {
   if (forcePush) {
     warn("Force pushing — this overwrites remote history.");
@@ -283,9 +263,6 @@ function push(branch, forcePush) {
   return false;
 }
 
-// ---------------------------------------------------------------------------
-// Branch switching
-// ---------------------------------------------------------------------------
 function switchBranch(name) {
   let r = git("checkout", name);
   if (r.ok) { ok(`Switched to branch: ${name}`); return name; }
@@ -298,9 +275,6 @@ function switchBranch(name) {
   return getCurrentBranch();
 }
 
-// ---------------------------------------------------------------------------
-// First-run welcome
-// ---------------------------------------------------------------------------
 function firstRunCheck() {
   if (fs.existsSync(WELCOME_MARKER)) return;
   console.log(`
@@ -326,9 +300,6 @@ ${C.yellow}  Get started:  giitz setup${C.reset}
   fs.writeFileSync(WELCOME_MARKER, "");
 }
 
-// ---------------------------------------------------------------------------
-// Help
-// ---------------------------------------------------------------------------
 function printHelp() {
   console.log(`
 ${C.purple}${C.bold}  ╔══════════════════════════════════════╗${C.reset}
@@ -361,9 +332,6 @@ ${C.yellow}  First time? Run: giitz setup${C.reset}
 `);
 }
 
-// ---------------------------------------------------------------------------
-// Setup
-// ---------------------------------------------------------------------------
 async function cmdSetup() {
   header("GIITZ Setup");
   const providerInput = await prompt(`Provider (${PROVIDERS.join("/")}): `);
@@ -378,9 +346,6 @@ async function cmdSetup() {
   ok(`${provider} configured successfully.`);
 }
 
-// ---------------------------------------------------------------------------
-// Commit message
-// ---------------------------------------------------------------------------
 async function getCommitMessage(config, diff, noAi) {
   const useAi = config.apiKey && config.provider && !noAi;
 
@@ -445,9 +410,6 @@ async function getCommitMessage(config, diff, noAi) {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Main workflow
-// ---------------------------------------------------------------------------
 async function run(opts) {
   header(`GIITZ v${VERSION}`);
 
@@ -518,9 +480,6 @@ async function run(opts) {
   header("Done!");
 }
 
-// ---------------------------------------------------------------------------
-// Argument parser
-// ---------------------------------------------------------------------------
 const VALID_ARGS = new Set([
   "-v", "--version",
   "-h", "--help",
@@ -568,9 +527,6 @@ function parseArgs(argv) {
   return opts;
 }
 
-// ---------------------------------------------------------------------------
-// Entry
-// ---------------------------------------------------------------------------
 (async () => {
   const opts = parseArgs(process.argv);
 

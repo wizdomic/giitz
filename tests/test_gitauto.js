@@ -16,26 +16,13 @@ const fs     = require("node:fs");
 const os     = require("node:os");
 const path   = require("node:path");
 
-// ---------------------------------------------------------------------------
-// Load the module internals by extracting them from gtxr.js
-// We re-require by extracting exported helpers via a test shim.
-// Since gtxr.js is a single CLI file we test functions inline here.
-// ---------------------------------------------------------------------------
 
-// Replicate the small pure functions directly to test them in isolation.
-// For integration-style tests we use a temp directory and stub spawnSync.
-
-// ---------------------------------------------------------------------------
-// Helpers
-// ---------------------------------------------------------------------------
 
 function makeTempDir() {
   return fs.mkdtempSync(path.join(os.tmpdir(), "gtxr-test-"));
 }
 
-// ---------------------------------------------------------------------------
-// 1. Config — save / load / corrupt
-// ---------------------------------------------------------------------------
+
 
 describe("Config", () => {
   let tmpDir;
@@ -78,9 +65,6 @@ describe("Config", () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// 2. Argument parser — replicated inline
-// ---------------------------------------------------------------------------
 
 const VALID_ARGS = new Set([
   "-v", "--version", "-h", "--help",
@@ -166,9 +150,6 @@ describe("parseArgs", () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// 3. Git result shape
-// ---------------------------------------------------------------------------
 
 describe("Git result", () => {
   test("ok/stdout/stderr shape is correct", () => {
@@ -191,9 +172,7 @@ describe("Git result", () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// 4. Push error detection
-// ---------------------------------------------------------------------------
+
 
 describe("Push — error detection", () => {
   function isRejected(stderr) {
@@ -222,9 +201,6 @@ describe("Push — error detection", () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// 5. AI error classification
-// ---------------------------------------------------------------------------
 
 describe("AI error handling", () => {
   function classifyAiError(message) {
@@ -257,9 +233,6 @@ describe("AI error handling", () => {
     assert.equal(classifyAiError("network timeout"), "unknown"));
 });
 
-// ---------------------------------------------------------------------------
-// 6. AI package map
-// ---------------------------------------------------------------------------
 
 describe("AI package map", () => {
   const AI_PACKAGES = {
@@ -284,9 +257,6 @@ describe("AI package map", () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// 7. First run marker
-// ---------------------------------------------------------------------------
 
 describe("First run check", () => {
   test("creates marker file on first run", () => {
@@ -306,9 +276,6 @@ describe("First run check", () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// 8. Version format
-// ---------------------------------------------------------------------------
 
 describe("Version", () => {
   const VERSION = "1.0.0";
@@ -320,9 +287,6 @@ describe("Version", () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// 9. Providers list
-// ---------------------------------------------------------------------------
 
 describe("Providers", () => {
   const PROVIDERS = ["openai", "anthropic", "gemini"];
