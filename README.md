@@ -1,6 +1,6 @@
 # GIITZ
 
-![npm](https://img.shields.io/npm/v/@wizdomic/giitz)
+![npm](https://img.shields.io/npm/v/@necrox/giitz)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![Node](https://img.shields.io/badge/Node.js-18%2B-green)
 ![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows%20%7C%20WSL-brightgreen)
@@ -27,7 +27,7 @@ GIITZ wraps them into one, generates your commit message using AI, and handles e
 ## Install
 
 ```bash
-npm install -g @wizdomic/giitz
+npm install -g @necrox/giitz
 ```
 
 Requires Node.js 18+. No Python, no pip, no system dependencies.
@@ -134,8 +134,8 @@ GIITZ handles common push failures automatically:
 ## Upgrade & Uninstall
 
 ```bash
-npm update -g @wizdomic/giitz
-npm uninstall -g @wizdomic/giitz
+npm update -g @necrox/giitz
+npm uninstall -g @necrox/giitz
 ```
 
 ---
@@ -148,7 +148,7 @@ npm uninstall -g @wizdomic/giitz
 4. Run tests — `node --test tests/`
 5. Open a pull request
 
-Bug reports and feature requests welcome via [GitHub Issues](https://github.com/wizdomic/giitz/issues).
+Bug reports and feature requests welcome via [GitHub Issues](https://github.com/necrox/giitz/issues).
 
 ---
 
