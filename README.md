@@ -1,6 +1,6 @@
 # GIITZ
 
-![Version](https://img.shields.io/npm/v/@wizdomic/giitz)
+![Version](https://img.shields.io/npm/v/@necrox/giitz)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![Node](https://img.shields.io/badge/Node.js-18%2B-green)
 ![Platforms](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-brightgreen)
