@@ -1,7 +1,6 @@
 # GIITZ
 
 ![npm](https://img.shields.io/npm/v/@necrox/giitz)
-![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![Node](https://img.shields.io/badge/Node.js-18%2B-green)
 ![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows%20%7C%20WSL-brightgreen)
 
@@ -137,19 +136,6 @@ GIITZ handles common push failures automatically:
 npm update -g @necrox/giitz
 npm uninstall -g @necrox/giitz
 ```
-
----
-
-## Contributing
-
-1. Fork the repo
-2. Create a branch — `git checkout -b feature/my-feature`
-3. Make changes in `bin/gitauto.js`
-4. Run tests — `node --test tests/`
-5. Open a pull request
-
-Bug reports and feature requests welcome via [GitHub Issues](https://github.com/necrox/giitz/issues).
-
 ---
 
 ## License
